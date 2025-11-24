@@ -1,0 +1,234 @@
+{
+  "info": {
+    "name": "CulturaX API",
+    "_postman_id": "culturax-collection",
+    "description": "Postman collection for CulturaX AR Cultural Heritage portal.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Tanvi\",\n  \"lastName\": \"Desai\",\n  \"email\": \"tanvi@example.com\",\n  \"password\": \"Password123!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"tanvi@example.com\",\n  \"password\": \"Password123!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Me",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/auth/me",
+          "host": ["{{baseUrl}}"],
+          "path": ["auth", "me"]
+        }
+      }
+    },
+    {
+      "name": "Quiz - List",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/quizzes", "host": ["{{baseUrl}}"], "path": ["quizzes"] }
+      }
+    },
+    {
+      "name": "Quiz - Detail",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/quizzes/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["quizzes", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Quiz - Create (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/quizzes", "host": ["{{baseUrl}}"], "path": ["quizzes"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Silk Route Quest\",\n  \"description\": \"Caravan chronicles\",\n  \"category\": \"Heritage\",\n  \"duration\": 9\n}"
+        }
+      }
+    },
+    {
+      "name": "Quiz - Add Question (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/quizzes/:id/questions",
+          "host": ["{{baseUrl}}"],
+          "path": ["quizzes", ":id", "questions"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Which river hosts Rani ki Vav?\",\n  \"options\": [\n    { \"label\": \"A\", \"value\": \"a\", \"text\": \"Saraswati\" },\n    { \"label\": \"B\", \"value\": \"b\", \"text\": \"Sabarmati\" },\n    { \"label\": \"C\", \"value\": \"c\", \"text\": \"Gomti\" },\n    { \"label\": \"D\", \"value\": \"d\", \"text\": \"Krishna\" }\n  ],\n  \"correctOption\": \"A\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Quiz - Start Attempt",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/quizzes/:id/attempts",
+          "host": ["{{baseUrl}}"],
+          "path": ["quizzes", ":id", "attempts"]
+        }
+      }
+    },
+    {
+      "name": "Quiz - Submit Attempt",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/quizzes/:id/attempts/submit",
+          "host": ["{{baseUrl}}"],
+          "path": ["quizzes", ":id", "attempts", "submit"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": {\n    \"1\": \"a\",\n    \"2\": \"b\"\n  },\n  \"elapsedSeconds\": 320\n}"
+        }
+      }
+    },
+    {
+      "name": "Leaderboard",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/leaderboard?range=weekly",
+          "host": ["{{baseUrl}}"],
+          "path": ["leaderboard"],
+          "query": [{ "key": "range", "value": "weekly" }]
+        }
+      }
+    },
+    {
+      "name": "Profile - Stats",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/users/profile/stats",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "profile", "stats"]
+        }
+      }
+    },
+    {
+      "name": "Profile - Recent Attempts",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/users/attempts/recent",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "attempts", "recent"]
+        }
+      }
+    },
+    {
+      "name": "Profile - Update",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/users/profile",
+          "host": ["{{baseUrl}}"],
+          "path": ["users", "profile"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Tanvi\",\n  \"preferences\": {\n    \"interests\": [\"UNESCO\", \"AR\"],\n    \"timezone\": \"Asia/Kolkata\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Feedback - Submit",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{baseUrl}}/feedback",
+          "host": ["{{baseUrl}}"],
+          "path": ["feedback"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Pilot Cohort\",\n  \"email\": \"pilot@culturax.io\",\n  \"message\": \"Need Tamil narration pack.\",\n  \"sentiment\": \"idea\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Feedback - List (Admin)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/feedback",
+          "host": ["{{baseUrl}}"],
+          "path": ["feedback"]
+        }
+      }
+    },
+    {
+      "name": "Admin - Stats",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/admin/stats",
+          "host": ["{{baseUrl}}"],
+          "path": ["admin", "stats"]
+        }
+      }
+    },
+    {
+      "name": "Admin - Seed Sample Data",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/admin/seed",
+          "host": ["{{baseUrl}}"],
+          "path": ["admin", "seed"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    }
+  ]
+}
+
+
